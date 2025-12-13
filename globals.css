@@ -1,0 +1,225 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Colores principales - tokens editables */
+    --color-primary: #000000; /* Negro principal */
+    --color-secondary: #FF0000; /* Rojo secundario */
+    --color-accent: #FF0000; /* Rojo para acentos */
+    --color-background: #000000; /* Negro para fondos */
+    --color-foreground: #ffffff; /* Blanco para texto principal */
+    --color-muted: #1a1a1a; /* Gris oscuro para fondos secundarios */
+    --color-muted-foreground: #666666; /* Gris medio para texto secundario */
+    --color-border: #333333; /* Gris oscuro para bordes */
+    --color-card: #1a1a1a; /* Gris oscuro para tarjetas */
+
+    /* Tipografía */
+    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Enlaces con focus visible */
+  a:focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2;
+  }
+
+  /* Botones con focus visible */
+  button:focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2;
+  }
+
+  /* Inputs con focus visible */
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2;
+  }
+
+  /* Scrollbar personalizado */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground opacity-30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground opacity-50;
+  }
+}
+
+@layer components {
+  /* Estilos de prose para texto */
+  .prose {
+    @apply text-foreground leading-relaxed;
+  }
+
+  .prose h1,
+  .prose h2,
+  .prose h3,
+  .prose h4,
+  .prose h5,
+  .prose h6 {
+    @apply text-foreground font-bold mb-4;
+  }
+
+  .prose h1 { @apply text-3xl; }
+  .prose h2 { @apply text-2xl; }
+  .prose h3 { @apply text-xl; }
+
+  .prose p {
+    @apply mb-4;
+  }
+
+  .prose ul,
+  .prose ol {
+    @apply mb-4 pl-6;
+  }
+
+  .prose li {
+    @apply mb-2;
+  }
+
+  .prose a {
+    @apply text-primary hover:text-primary underline;
+  }
+
+  .prose a:hover {
+    @apply opacity-80;
+  }
+
+  /* Estilos para secciones con fondo rojo */
+  .bg-accent,
+  .bg-secondary {
+    /* Color de fondo específico para secciones rojas */
+    background-color: #c81d1a !important;
+    /* Títulos principales */
+    h1, h2, h3, h4, h5, h6 {
+      @apply text-white;
+    }
+
+    /* Texto principal */
+    p, span, div {
+      @apply text-white;
+    }
+
+    /* Texto secundario/muted */
+    .text-muted-foreground {
+      @apply text-gray-200;
+    }
+
+    /* Bordes más claros para contraste */
+    .border-border {
+      @apply border-gray-400;
+    }
+
+    /* Tarjetas con fondo más oscuro */
+    .bg-card {
+      @apply bg-gray-900 border-gray-400;
+    }
+
+    /* Badges */
+    .bg-primary {
+      @apply bg-white text-black;
+    }
+
+    .bg-secondary {
+      @apply bg-gray-300 text-black;
+    }
+  }
+
+  .prose strong {
+    @apply font-semibold;
+  }
+
+  .prose blockquote {
+    @apply border-l-4 border-primary pl-4 italic text-muted-foreground;
+  }
+}
+
+@layer utilities {
+  /* Utilidades para animaciones */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out;
+  }
+
+  .animate-progress-fast {
+    animation: progressFast 2s linear infinite;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes progressFast {
+    0% {
+      width: 0%;
+      background: linear-gradient(90deg, #FF0000, #FF4444);
+    }
+    50% {
+      background: linear-gradient(90deg, #FF4444, #FF0000);
+    }
+    100% {
+      width: 100%;
+      background: linear-gradient(90deg, #FF0000, #FF4444);
+    }
+  }
+
+  @keyframes progress-bar {
+    0% {
+      width: 0%;
+      background: linear-gradient(90deg, #FF0000, #FF4444);
+    }
+    50% {
+      width: 70%;
+      background: linear-gradient(90deg, #FF4444, #FF0000);
+    }
+    100% {
+      width: 100%;
+      background: linear-gradient(90deg, #FF0000, #FF4444);
+    }
+  }
+
+  .animate-progress-bar {
+    animation: progress-bar 3s ease-in-out infinite;
+  }
+
+  /* Utilidades para texto */
+  .text-balance {
+    text-wrap: balance;
+  }
+}
