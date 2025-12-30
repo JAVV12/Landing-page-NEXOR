@@ -10,8 +10,8 @@ export default function Testimonial() {
           </svg>
         </div>
 
-        <blockquote className="text-2xl md:text-3xl font-light leading-relaxed mb-8 italic" style={{ color: 'var(--secondary)' }}>
-          "{inputs.testimonialQuote}"
+        <blockquote className="text-2xl md:text-3xl font-light leading-relaxed mb-8 italic text-secondary">
+          &ldquo;{inputs.testimonialQuote}&rdquo;
         </blockquote>
 
         <div className="text-center">

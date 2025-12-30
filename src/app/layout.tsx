@@ -1,28 +1,8 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { inputs } from "@/content/inputs";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-export const metadata: Metadata = {
-  title: inputs.seoTitle,
-  description: inputs.metaDescription,
-  keywords: "coaching, liderazgo, mentoring, desarrollo personal, transformación, claridad, propósito",
-  authors: [{ name: "Alejandro Valencia" }],
-  openGraph: {
-    title: inputs.seoTitle,
-    description: inputs.metaDescription,
-    type: "website",
-  },
+export const metadata = {
+  title: "Landing Page - Alejandro Valencia",
+  description: "Mentoring de Liderazgo Personal",
 };
 
 export default function RootLayout({
@@ -32,9 +12,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className="antialiased">
         {children}
       </body>
     </html>

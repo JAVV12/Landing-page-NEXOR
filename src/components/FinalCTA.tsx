@@ -54,15 +54,6 @@ export default function FinalCTA() {
           </div>
         </div>
 
-        {/* Closing Message */}
-        <div className="border-t pt-8" style={{ borderColor: 'var(--primary)', opacity: 0.3 }}>
-          <p className="text-sm" style={{ color: 'var(--secondary)', opacity: 0.6 }}>
-            Con el apoyo de <span className="font-semibold" style={{ color: 'var(--tertiary)' }}>Alejandro Valencia</span>
-          </p>
-          <p className="text-xs mt-2" style={{ color: 'var(--secondary)', opacity: 0.5 }}>
-            Coaching & Liderazgo Personalizado • Transformando vidas desde 2018
-          </p>
-        </div>
       </div>
     </section>
   );

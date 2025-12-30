@@ -1,60 +1,90 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  /* Nueva paleta de colores */
-  --primary: #0d1f2d;      /* Azul marino oscuro - Color primario */
-  --secondary: #FFFFFF;    /* Blanco - Color secundario */
-  --tertiary: #dcc97f;     /* Dorado/beige - Color terciario */
+  /* Paleta Cyberpunk - Futurista y Oscura */
+  --primary: #000000;      /* Negro profundo - Fondo principal */
+  --secondary: #FFFFFF;    /* Blanco puro - Textos principales */
+  --tertiary: #FF0000;     /* Rojo neón/intenso - Detalles, glow y acentos */
 
-  /* Variaciones del primario */
-  --primary-light: #1a3441;
-  --primary-dark: #0a1a23;
+  /* Variaciones del primario (negro) */
+  --primary-light: #1C1C1C;  /* Gris oscuro - Elementos secundarios */
+  --primary-dark: #000000;   /* Negro profundo */
 
-  /* Variaciones del terciario */
-  --tertiary-light: #e8d9a0;
-  --tertiary-dark: #c4b16b;
+  /* Variaciones del terciario (rojo neón) */
+  --tertiary-light: #FF3333;  /* Rojo claro neón - Efecto glow en textos */
+  --tertiary-dark: #8B0000;   /* Rojo oscuro - Bordes y sombras */
 
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Colores adicionales */
+  --metallic: #333333;       /* Gris metálico - Detalles técnicos */
+  --neon-red: #FF0000;       /* Rojo neón/intenso */
+  --neon-red-light: #FF3333; /* Rojo claro neón */
+
+  --background: #000000;     /* Fondo negro */
+  --foreground: #FFFFFF;     /* Texto blanco */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* La paleta ya es oscura por defecto - no necesitamos media queries */
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: 'Courier New', monospace, Arial, Helvetica, sans-serif;
   line-height: 1.6;
 }
 
-/* Custom scrollbar */
+/* Cyberpunk Glow Effects */
+.glow-red {
+  text-shadow: 0 0 10px var(--neon-red-light), 0 0 20px var(--neon-red-light), 0 0 30px var(--neon-red);
+}
+
+.glow-white {
+  text-shadow: 0 0 10px var(--secondary), 0 0 20px var(--secondary);
+}
+
+.border-neon {
+  border: 1px solid var(--tertiary);
+  box-shadow: 0 0 15px var(--neon-red-light);
+}
+
+.bg-cyber-dark {
+  background: var(--primary);
+}
+
+.bg-cyber-gray {
+  background: var(--primary-light);
+}
+
+.text-neon-red {
+  color: var(--neon-red);
+  text-shadow: 0 0 5px var(--neon-red-light);
+}
+
+.text-cyber-white {
+  color: var(--secondary);
+  text-shadow: 0 0 3px rgba(255, 255, 255, 0.5);
+}
+
+/* Custom scrollbar - Cyberpunk Style */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #888;
+  background: var(--primary);
   border-radius: 4px;
 }
 
+::-webkit-scrollbar-thumb {
+  background: var(--tertiary);
+  border-radius: 4px;
+  box-shadow: 0 0 10px var(--neon-red-light);
+}
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: var(--tertiary-light);
+  box-shadow: 0 0 15px var(--neon-red);
 }
 
 /* Smooth scrolling */
@@ -62,20 +92,21 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Focus styles for accessibility */
+/* Focus styles for accessibility - Cyberpunk */
 button:focus,
 a:focus {
-  outline: 2px solid #06b6d4;
+  outline: 2px solid var(--neon-red);
   outline-offset: 2px;
+  box-shadow: 0 0 10px var(--neon-red-light);
 }
 
-/* Custom gradient backgrounds */
+/* Custom gradient backgrounds - Cyberpunk */
 .bg-hero-gradient {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 50%, var(--primary-dark) 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 50%, var(--tertiary-dark) 100%);
 }
 
 .bg-solution-gradient {
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 50%, #dee2e6 100%);
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--metallic) 50%, var(--primary) 100%);
 }
 
 .bg-primary-gradient {
@@ -84,4 +115,13 @@ a:focus {
 
 .bg-tertiary-gradient {
   background: linear-gradient(135deg, var(--tertiary) 0%, var(--tertiary-light) 100%);
+}
+
+.bg-neon-gradient {
+  background: linear-gradient(135deg, var(--tertiary) 0%, var(--neon-red-light) 100%);
+  box-shadow: 0 0 30px var(--neon-red-light);
+}
+
+.bg-cyber-gradient {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 30%, var(--metallic) 70%, var(--primary) 100%);
 }

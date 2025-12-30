@@ -32,9 +32,9 @@ export default function Solution() {
         </div>
 
         <div className="text-center mt-12">
-          <p className="text-lg italic" style={{ color: 'var(--primary)', opacity: 0.7 }}>
-            "El liderazgo verdadero comienza desde adentro. Cuando transformas tu relación contigo mismo,
-            transformas todo lo que tocas."
+          <p className="text-lg italic text-cyber-white opacity-90">
+            &ldquo;El liderazgo verdadero comienza desde adentro. Cuando transformas tu relación contigo mismo,
+            transformas todo lo que tocas.&rdquo;
           </p>
         </div>
       </div>

@@ -32,9 +32,9 @@ export default function Problem() {
         </div>
 
         <div className="text-center mt-12">
-          <p className="text-lg italic" style={{ color: 'var(--primary)', opacity: 0.7 }}>
-            "Cada día que pasa sin dirección clara, es energía perdida, oportunidades desaprovechadas,
-            y una versión de ti mismo que nunca llega a brillar."
+          <p className="text-lg italic text-primary opacity-70">
+            &ldquo;Cada día que pasa sin dirección clara, es energía perdida, oportunidades desaprovechadas,
+            y una versión de ti mismo que nunca llega a brillar.&rdquo;
           </p>
         </div>
       </div>

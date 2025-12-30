@@ -39,9 +39,9 @@ export default function Bonuses() {
         </div>
 
         <div className="text-center mt-12">
-          <p className="text-lg italic" style={{ color: 'var(--secondary)', opacity: 0.8 }}>
-            "Estos bonos equivalen a más de $400 USD en valor. Los incluyo porque
-            creo en el poder de los recursos correctos en el momento correcto."
+          <p className="text-lg italic text-secondary opacity-80">
+            &ldquo;Estos bonos equivalen a más de $400 USD en valor. Los incluyo porque
+            creo en el poder de los recursos correctos en el momento correcto.&rdquo;
           </p>
         </div>
       </div>
